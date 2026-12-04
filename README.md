@@ -14,6 +14,8 @@ tablets on your Wi-Fi: unzip and double-click `start-windows.bat` (Windows) or
 `start-mac-linux.command` (macOS). Needs [Python 3](https://www.python.org/downloads/), see
 [Getting started](#getting-started).
 
+![The tool with the example picture: the pattern split over four boards, and the beads you need per colour](docs/overview.png)
+
 - **Upload a picture** and get it as beads in the Hama Midi, Mini or Maxi palette.
 - **Pixel art is kept 1:1:** sprites are recognised (also when scaled up) and get one bead per
   pixel; only the colours are matched to Hama's.
@@ -27,6 +29,21 @@ tablets on your Wi-Fi: unzip and double-click `start-windows.bat` (Windows) or
   points out beads that look wrong or are missing.
 - **Local network:** run it on your computer, and phones and tablets on the same Wi-Fi can open
   the saved pictures (scan a QR code). Changes sync between the devices.
+
+### One board at a time, and help with counting
+
+Tap a board to zoom to it: the bead list then shows only what that board needs. Tap a bead to
+outline its colour; each straight side of the outline is labelled with how many beads it runs
+before it turns, so you can count along the edge while you place the beads.
+
+![Board A1 selected: the bead list shows only A1, and the white cloud is outlined with the length of each side](docs/one-board.png)
+
+<img src="docs/phone.png" alt="Full-screen viewer on a phone" width="260" align="right">
+
+On a phone or tablet next to the pegboard, the full-screen button shows only the pattern.
+Pinch to zoom; the rulers count rows and columns on each board.
+
+<br clear="right">
 
 No build step and no dependencies: plain HTML/JS in the browser and a small Python server using
 only the standard library.
