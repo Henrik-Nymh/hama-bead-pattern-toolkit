@@ -83,6 +83,13 @@
           <p class="hint lan-only saved" id="lanState"></p>
         </div>
       </div>
+      <div class="cutbar">
+        <button class="btn small" id="cutBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Crop / cut out</button>
+        <button class="btn small ghost" id="cutClear" hidden>Use the whole picture</button>
+      </div>
+      <p class="hint cutinfo" id="cutInfo" hidden></p>
 
       <fieldset>
         <legend>Bead type</legend>
@@ -126,6 +133,17 @@
         <label class="slider">Contrast <output id="contrastOut">0</output><input type="range" id="contrast" min="-60" max="60" value="0"></label>
         <label class="slider">Saturation <output id="satOut">0</output><input type="range" id="sat" min="-100" max="100" value="0"></label>
         <button class="btn small ghost" id="resetAdj">Reset adjustments</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Outline</legend>
+        <div class="radios" id="outlineSize">
+          <label><input type="radio" name="outline" value="0" checked> None</label>
+          <label><input type="radio" name="outline" value="1"> 1 bead</label>
+          <label><input type="radio" name="outline" value="2"> 2 beads</label>
+        </div>
+        <label class="row olrow" id="outlineRow">Colour <span><i class="sw" id="outlineSw"></i><select id="outlineCode" aria-label="Outline colour"></select></span></label>
+        <p class="hint">A ring of beads around the figure, or a frame round the picture if it has no empty background. It adds to the width and height.</p>
       </fieldset>
     </section>
 
@@ -211,16 +229,42 @@
   <div class="cards" id="cards"></div>
 </dialog>
 
+<dialog class="editor" id="editor" aria-labelledby="edTitle">
+  <div class="ghead">
+    <div><h2 id="edTitle">Crop and cut out</h2><p class="hint" id="edHint"></p></div>
+    <button class="ib" id="edClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="edbar">
+    <div class="seg toggles" role="group" aria-label="Tool">
+      <button class="tg" data-tool="crop" aria-pressed="false">Crop</button>
+      <button class="tg" data-tool="lasso" aria-pressed="true">Draw around</button>
+      <button class="tg" data-tool="wand" aria-pressed="false">Remove area</button>
+    </div>
+    <button class="btn small" id="edAuto">Remove background</button>
+    <label class="tol">Tolerance <input type="range" id="edTol" min="4" max="90"></label>
+  </div>
+  <div class="edstage" id="edStage"><canvas id="edCv" aria-label="The picture. Draw around the figure, drag the frame or tap areas to remove them."></canvas></div>
+  <div class="edfoot">
+    <p class="hint" id="edInfo" aria-live="polite"></p>
+    <button class="btn small ghost" id="edUndo">Undo</button>
+    <button class="btn small ghost" id="edReset">Start over</button>
+    <button class="btn small" id="edCancel">Cancel</button>
+    <button class="btn small primary" id="edApply">Use</button>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="js/palette.js"></script>
 <script src="js/color.js"></script>
 <script src="js/pattern.js"></script>
+<script src="js/cut.js"></script>
 <script src="js/regions.js"></script>
 <script src="js/check.js"></script>
 <script src="js/viewer.js"></script>
 <script src="js/sample.js"></script>
 <script src="js/qr.js"></script>
+<script src="js/editor.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
