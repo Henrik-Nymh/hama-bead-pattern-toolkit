@@ -2,12 +2,21 @@
 
 Turn any picture into a Hama bead pattern, in colours Hama actually sells.
 
+[![Open in your browser](https://img.shields.io/badge/Open_in_your_browser-0b5fd0?style=for-the-badge)](https://henrik-nymh.github.io/hama-bead-pattern-toolkit/)
 [![Download ZIP](https://img.shields.io/badge/Download-ZIP-e3262f?style=for-the-badge&logo=github)](https://github.com/Henrik-Nymh/hama-bead-pattern-toolkit/archive/refs/heads/main.zip)
 
-Unzip it and double-click `start-windows.bat` (Windows) or `start-mac-linux.command` (macOS).
-Needs [Python 3](https://www.python.org/downloads/), see [Getting started](#getting-started).
+**Use it online:** https://henrik-nymh.github.io/hama-bead-pattern-toolkit/ — nothing to install.
+Your pictures never leave your device: they are converted in the browser and only remembered
+in that browser.
+
+**Download** it to run it on your own computer and open the saved pictures from phones and
+tablets on your Wi-Fi: unzip and double-click `start-windows.bat` (Windows) or
+`start-mac-linux.command` (macOS). Needs [Python 3](https://www.python.org/downloads/), see
+[Getting started](#getting-started).
 
 - **Upload a picture** and get it as beads in the Hama Midi, Mini or Maxi palette.
+- **Pixel art is kept 1:1:** sprites are recognised (also when scaled up) and get one bead per
+  pixel; only the colours are matched to Hama's.
 - **Switch off colours** you don't have or can't buy; the pattern only uses the rest.
 - **Shopping list:** beads per colour (and bags of 1000) for the whole pattern or one board.
 - **Finished size** in cm, and **how many pegboards** you need, with the pattern laid out on them.
@@ -44,7 +53,7 @@ pictures are moved to `data/.trash/`.
 Server options: `--port 8080` (tries the next ports if it is busy), `--data DIR`,
 `--host 127.0.0.1` (this computer only), `--no-browser`.
 
-You can also just open `index.html` in a browser without the server. Everything works, but
+Without the server (the online version, or `index.html` opened directly) everything works, but
 pictures are only remembered in that browser and can't be opened from other devices.
 
 > **Note:** there is no login. Anyone on the same network can open and change the saved
