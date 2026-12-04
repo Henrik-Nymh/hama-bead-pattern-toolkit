@@ -2,6 +2,11 @@
 
 Turn any picture into a Hama bead pattern, in colours Hama actually sells.
 
+[![Download ZIP](https://img.shields.io/badge/Download-ZIP-e3262f?style=for-the-badge&logo=github)](https://github.com/Henrik-Nymh/hama-bead-pattern-toolkit/archive/refs/heads/main.zip)
+
+Unzip it and double-click `start-windows.bat` (Windows) or `start-mac-linux.command` (macOS).
+Needs [Python 3](https://www.python.org/downloads/), see [Getting started](#getting-started).
+
 - **Upload a picture** and get it as beads in the Hama Midi, Mini or Maxi palette.
 - **Switch off colours** you don't have or can't buy; the pattern only uses the rest.
 - **Shopping list:** beads per colour (and bags of 1000) for the whole pattern or one board.
@@ -22,7 +27,8 @@ only the standard library.
 You need [Python 3.8+](https://www.python.org/downloads/). On Windows, tick
 **"Add python.exe to PATH"** when installing.
 
-1. Download this repository (**Code → Download ZIP**) and unzip it, or `git clone` it.
+1. [Download the ZIP](https://github.com/Henrik-Nymh/hama-bead-pattern-toolkit/archive/refs/heads/main.zip)
+   and unzip it (don't run it from inside the ZIP), or `git clone` the repository.
 2. Start the server:
    - **Windows:** double-click `start-windows.bat`
    - **macOS / Linux:** double-click `start-mac-linux.command`, or run `python3 server.py`
