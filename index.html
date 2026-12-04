@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hama bead pattern</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e0403a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="11" cy="11" r="8.5" fill="#e3262f"/><circle cx="11" cy="11" r="3" fill="#fff"/>
+      <circle cx="29" cy="11" r="8.5" fill="#ffc928"/><circle cx="29" cy="11" r="3" fill="#fff"/>
+      <circle cx="11" cy="29" r="8.5" fill="#0b5fd0"/><circle cx="11" cy="29" r="3" fill="#fff"/>
+      <circle cx="29" cy="29" r="8.5" fill="#0f9d58"/><circle cx="29" cy="29" r="3" fill="#fff"/>
+    </svg>
+    <h1>Bead pattern</h1>
+  </div>
+  <dl class="stats" id="stats" aria-live="polite"></dl>
+  <button class="btn lan-only" id="projBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Saved pictures
+  </button>
+  <label class="btn primary upload" for="file">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Upload picture
+  </label>
+  <input type="file" id="file" accept="image/*" hidden>
+</header>
+
+<main class="app">
+  <section class="stage" aria-label="Pattern">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Zoom">
+        <button class="ib" id="zoomOut" title="Zoom out (-)" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        <button class="ib" id="zoomIn" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        <button class="ib" id="zoomFit" title="Show all (0)" aria-label="Show all"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ib" id="fullBtn" title="Full screen (F)" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="ic-on" d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5M8 8l-4-4M16 8l4-4M8 16l-4 4M16 16l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="ic-off" d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="seg toggles" role="group" aria-label="Display">
+        <button class="tg" id="tgGrid" aria-pressed="true">Grid</button>
+        <button class="tg" id="tgBoards" aria-pressed="true">Boards</button>
+        <button class="tg" id="tgCodes" aria-pressed="false">Colour no.</button>
+        <button class="tg" id="tgSquare" aria-pressed="false">Square</button>
+      </div>
+      <label class="countsel">Count
+        <select id="countMode">
+          <option value="edges">edge lengths</option>
+          <option value="rows">per row</option>
+          <option value="cols">per column</option>
+          <option value="none">nothing</option>
+        </select>
+      </label>
+      <button class="btn small" id="download">Download PNG</button>
+    </div>
+    <div class="view" id="view">
+      <canvas id="cv" tabindex="0" aria-label="Bead pattern. Click a bead to highlight its colour. Drag to pan, scroll or pinch to zoom."></canvas>
+      <div class="hover" id="hover" hidden></div>
+      <div class="selinfo" id="selinfo" hidden></div>
+      <div class="drop" id="drop" hidden>Drop the picture here</div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="t-img" aria-controls="p-img" aria-selected="true">Picture</button>
+      <button role="tab" id="t-col" aria-controls="p-col" aria-selected="false">Colours</button>
+      <button role="tab" id="t-brd" aria-controls="p-brd" aria-selected="false">Boards</button>
+      <button role="tab" id="t-chk" aria-controls="p-chk" aria-selected="false">Check photo</button>
+    </nav>
+
+    <section class="panel" id="p-img" role="tabpanel" aria-labelledby="t-img">
+      <div class="source">
+        <img id="srcImg" alt="The original picture">
+        <div>
+          <p class="srcname" id="srcName">Example picture</p>
+          <p class="hint" id="srcHint">Upload your own, drop a picture on the pattern or paste (Ctrl+V).</p>
+          <p class="hint lan-only saved" id="lanState"></p>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Bead type</legend>
+        <div class="radios" id="beadType"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Size in beads</legend>
+        <div class="dims">
+          <label>Width <input type="number" id="wIn" min="4" max="400" inputmode="numeric"></label>
+          <button class="ib lock" id="lock" aria-pressed="true" title="Lock the ratio between width and height" aria-label="Lock ratio">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <label>Height <input type="number" id="hIn" min="4" max="400" inputmode="numeric"></label>
+        </div>
+        <input type="range" id="wRange" min="8" max="200" aria-label="Width in beads">
+        <div class="quick" id="quick"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Picture type</legend>
+        <div class="radios">
+          <label><input type="radio" name="mode" value="dominant" checked> Drawing / pixel art</label>
+          <label><input type="radio" name="mode" value="avg"> Photo</label>
+        </div>
+        <p class="hint">Drawing gives sharp edges (most common colour in each cell). Photo gives soft transitions (average colour).</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Colours</legend>
+        <label class="row">Max number of colours <span><input type="number" id="maxColors" min="0" max="99" value="0" inputmode="numeric"> <small>0 = all</small></span></label>
+        <label class="slider">Dithering <output id="ditherOut">0 %</output>
+          <input type="range" id="dither" min="0" max="100" value="0"></label>
+        <label class="check"><input type="checkbox" id="removeBg"> Remove plain background</label>
+        <label class="check"><input type="checkbox" id="despeckle"> Clean up lone beads</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Adjustments</legend>
+        <label class="slider">Brightness <output id="brightOut">0</output><input type="range" id="bright" min="-60" max="60" value="0"></label>
+        <label class="slider">Contrast <output id="contrastOut">0</output><input type="range" id="contrast" min="-60" max="60" value="0"></label>
+        <label class="slider">Saturation <output id="satOut">0</output><input type="range" id="sat" min="-100" max="100" value="0"></label>
+        <button class="btn small ghost" id="resetAdj">Reset adjustments</button>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="p-col" role="tabpanel" aria-labelledby="t-col" hidden>
+      <p class="lead"><strong id="colCount"></strong> Click a colour to switch it off or on. The pattern only uses the colours that are on.</p>
+      <div class="colbar">
+        <button class="btn small" id="colAll">All</button>
+        <button class="btn small" id="colNone">None</button>
+        <button class="btn small" id="colDefault">Default</button>
+        <button class="btn small" id="colUsed">Only used</button>
+        <input type="search" id="colSearch" placeholder="Search no. or name" aria-label="Search for a colour">
+      </div>
+      <div id="colGroups"></div>
+      <p class="hint">Colour values from <a href="https://github.com/maxcleme/beadcolors">beadcolors</a> (MIT). Screen colours are approximate.</p>
+    </section>
+
+    <section class="panel" id="p-brd" role="tabpanel" aria-labelledby="t-brd" hidden>
+      <fieldset>
+        <legend>Board size</legend>
+        <select id="boardSel" aria-label="Board size"></select>
+        <label class="row" id="customRow" hidden>Pegs per side <input type="number" id="boardN" min="4" max="120" inputmode="numeric"></label>
+        <label class="check"><input type="checkbox" id="center" checked> Centre the pattern on the boards</label>
+      </fieldset>
+      <p class="lead" id="boardInfo"></p>
+      <div class="boardmap" id="boardMap"></div>
+      <p class="hint">Tap a board to zoom to it and see which beads that board needs. The numbers along the edge of the pattern are the row and column on each board.</p>
+    </section>
+
+    <section class="panel" id="p-chk" role="tabpanel" aria-labelledby="t-chk" hidden>
+      <ol class="steps">
+        <li><label>Which board did you photograph?
+          <select id="chkArea"></select></label></li>
+        <li><label class="btn" for="chkFile">Take photo / choose photo</label>
+          <input type="file" id="chkFile" accept="image/*" capture="environment" hidden>
+          <span class="hint">Take the photo straight from above, in even light.</span></li>
+        <li>Drag the four markers to the centre of the corner beads (or corner pegs): 1 at the top left, then clockwise.</li>
+      </ol>
+      <div class="photo" id="photo" hidden>
+        <div class="bigbar"><span>Drag the markers to the centre of the corner beads: 1 at the top left, then clockwise.</span>
+          <button class="btn small primary" id="bigRun">Find mistakes</button>
+          <button class="btn small" id="bigClose">Close</button></div>
+        <canvas id="photoCv"></canvas>
+        <canvas id="loupe" width="120" height="120" hidden></canvas>
+      </div>
+      <div class="chkbar" id="chkBar" hidden>
+        <button class="btn primary" id="chkRun">Find mistakes</button>
+        <button class="btn small" id="chkBig">Large view</button>
+        <button class="btn small ghost" id="chkClear">Clear marks</button>
+      </div>
+      <div id="chkResult" aria-live="polite"></div>
+    </section>
+  </aside>
+
+  <aside class="counts" aria-label="Beads you need">
+    <div class="counthead">
+      <h2>Beads you need</h2>
+      <select id="scope" aria-label="Show counts for"></select>
+    </div>
+    <div class="scroll"><table class="ctable" id="ctable">
+      <thead><tr><th>Colour</th><th class="num">Count</th><th class="num" title="Bags of 1000 beads">Bags</th></tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table></div>
+    <button class="btn small ghost" id="copyList">Copy shopping list</button>
+    <p class="hint">Bags assume 1000 beads each. Click a row to highlight the colour.</p>
+  </aside>
+</main>
+
+<dialog class="gallery" id="gallery" aria-labelledby="galTitle">
+  <div class="ghead">
+    <div><h2 id="galTitle">Saved pictures</h2><p class="hint" id="galCount"></p></div>
+    <button class="btn small primary" id="galUpload">Upload new</button>
+    <button class="ib" id="galClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="lanbox">
+    <canvas id="qr" width="10" height="10" aria-label="QR code with the address"></canvas>
+    <div>
+      <p id="lanText"></p>
+      <p class="lanurl" id="lanUrl"></p>
+      <p class="hint" id="lanMore"></p>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/palette.js"></script>
+<script src="js/color.js"></script>
+<script src="js/pattern.js"></script>
+<script src="js/regions.js"></script>
+<script src="js/check.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
