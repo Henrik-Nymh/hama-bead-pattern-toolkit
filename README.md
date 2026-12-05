@@ -19,8 +19,8 @@ tablets on your Wi-Fi: unzip and double-click `start-windows.bat` (Windows) or
 - **Upload a picture** and get it as beads in the Hama Midi, Mini or Maxi palette.
 - **Pixel art is kept 1:1:** sprites are recognised (also when scaled up) and get one bead per
   pixel; only the colours are matched to Hama's.
-- **Crop and cut out:** crop the picture, or draw around a figure and remove the background
-  with a tap, so the pattern covers just that figure.
+- **Crop and cut out:** crop the picture, or draw a rough line around a figure and it snaps to
+  the figure by itself, so the pattern covers just that figure. Zoom in for the fine details.
 - **Outline:** a ring of 1 or 2 beads in any colour around the figure.
 - **Switch off colours** you don't have or can't buy; the pattern only uses the rest.
 - **Shopping list:** beads per colour (and bags of 1000) for the whole pattern or one board.
@@ -86,9 +86,13 @@ pictures are only remembered in that browser and can't be opened from other devi
   *Drawing / pixel art* takes the most common colour in each cell (sharp edges); *Photo* takes
   the average (soft transitions).
 - **Crop / cut out** (under the picture): *Crop* drags a frame. *Draw around* keeps only what
-  is inside your line. *Remove background* clears the colour along the edge, and *Remove area*
-  clears the area you tap. *Tolerance* sets how different a colour may be and still be removed.
-  The pattern then covers only what is left; pixel art keeps one bead per pixel.
+  is inside your line; with *Snap to figure* on, a rough line shrinks to the figure by itself
+  (the colours along the line count as background, so a sky and a lawn both go, but not across
+  a sharp edge). *Remove background* clears the colour along the edge, and *Remove area* clears
+  the area you tap. *Tolerance* sets how different a colour may be and still be removed. Zoom
+  with the scroll wheel, the + and − buttons or two fingers; move with the right mouse button,
+  space + drag or two fingers. The pattern then covers only what is left; pixel art keeps one
+  bead per pixel.
 - **Outline** (Picture tab): a ring of beads around the figure, with the diagonals filled so it
   holds together when ironed. It makes the pattern wider and taller; the "boards wide" buttons
   leave room for it.
